@@ -52,7 +52,7 @@ A pointer to the exact place in a run record (a message, a tool call, a handoff)
 ## The improvement cycle
 
 **Improvement Cycle**:
-One pass from one or more failed team runs to an adopted or rejected team revision. It is the unit of work a developer opens, works through, and closes.
+One pass from an improvement request to an adopted, rejected, or inconclusive team revision. It is the unit of work a developer opens, works through, and closes.
 _Avoid_: optimization run, tuning job
 
 **Change Scope**:
@@ -65,6 +65,10 @@ The human-approved limits on an improvement cycle's wall-clock time, token cost,
 **Cycle Record**:
 The retained account of a finished improvement cycle: its diagnosis, every candidate tried, why each was rejected or left inconclusive, and the questions left for a human.
 _Avoid_: cycle log, history
+
+**Integration Boundary**:
+The documented seam through which an externally maintained agent team supplies run records to the improvement capability and executes candidates in a controlled test setting, without the live team, its runtime, or its credentials changing hands.
+_Avoid_: adapter, connector, plugin
 
 **Team Revision**:
 A proposed change to a team definition, possibly spanning several roles, that addresses a defined problem.
