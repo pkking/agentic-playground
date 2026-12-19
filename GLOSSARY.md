@@ -1,0 +1,85 @@
+# Agent Team Improvement
+
+Language for improving an **agent team** as a unit, using real task outcomes, rather than tuning individual agents. It covers the loop from a failed team run to a verified, adopted team revision.
+
+## The team and its yardstick
+
+**Agent Team**:
+A fixed roster of agents with distinct roles that complete a task class together.
+_Avoid_: multi-agent system, swarm, crew
+
+**Team Definition**:
+The versioned description of an agent team: its roles, responsibilities, instructions, skills, permitted tools, and handoff rules.
+_Avoid_: team config, prompt set
+
+**Evaluation Suite**:
+The protected set of task cases and acceptance criteria against which an agent team's outcomes are measured. It is never modified by an improvement cycle.
+_Avoid_: test set, benchmark
+
+**Baseline**:
+The recorded results, costs, and human interventions of the current team definition on the evaluation suite, used as the reference for comparing any candidate.
+
+**Held-out Case**:
+An evaluation case that is fixed, protected, and hidden from the agent proposing changes, so that improvements cannot be tuned to it.
+_Avoid_: hidden test, secret case
+
+## Runs and diagnosis
+
+**Team Run**:
+One execution of the agent team on a single task, from trigger to final outcome, including every handoff between roles.
+_Avoid_: session, trace, episode
+
+**Run Record**:
+The stored account of a team run: outcomes, interactions, cost, latency, and human interventions.
+_Avoid_: log
+
+**Diagnosis Report**:
+The account of why a team run failed or was inefficient, written as a timeline of the run with every statement labelled as an observation, a hypothesis, or a verified finding.
+_Avoid_: post-mortem, analysis
+
+**Observation**:
+A statement about a team run that is directly supported by evidence anchors.
+
+**Hypothesis**:
+A proposed explanation of a team failure that has not yet been experimentally confirmed. It names the suspected role, handoff, coordination, or external dependency.
+
+**Verified Finding**:
+A hypothesis that has been confirmed by an experiment, such as a replay or probe of the team run.
+
+**Evidence Anchor**:
+A pointer to the exact place in a run record (a message, a tool call, a handoff) that supports a statement in a diagnosis.
+
+## The improvement cycle
+
+**Improvement Cycle**:
+One pass from one or more failed team runs to an adopted or rejected team revision. It is the unit of work a developer opens, works through, and closes.
+_Avoid_: optimization run, tuning job
+
+**Change Scope**:
+The human-approved limits on what an improvement cycle may modify: which roles, and whether instructions, skills, tools, or handoff rules.
+_Avoid_: permissions, allowlist
+
+**Budget**:
+The human-approved limits on an improvement cycle's wall-clock time, token cost, and number of candidate iterations.
+
+**Cycle Record**:
+The retained account of a finished improvement cycle: its diagnosis, every candidate tried, why each was rejected or left inconclusive, and the questions left for a human.
+_Avoid_: cycle log, history
+
+**Team Revision**:
+A proposed change to a team definition, possibly spanning several roles, that addresses a defined problem.
+_Avoid_: patch, update, candidate team
+
+**Candidate**:
+A team revision under evaluation, not yet adopted.
+
+**Verification Report**:
+The team-level comparison of a candidate against its baseline on the evaluation suite, including regressions, cost, and latency, with a recommended verdict.
+_Avoid_: eval report, scorecard
+
+**Verdict**:
+The recommended outcome for a candidate: adopt, reject, or inconclusive. A human confirms it.
+
+**Regression Case**:
+A task case, derived from a confirmed team failure, that is added to the evaluation suite so the same failure is caught in later cycles.
+_Avoid_: test case, fixture
