@@ -1,0 +1,88 @@
+# Team Definition — Requirements Analysis Team
+#
+# This file is the Team Definition that the team-level improvement loop (#3, map #4)
+# improves. Change it only through a reviewed Team Revision.
+#
+# Launch protocol: see README.md. Backstage loop: workflow/analysis-loop.js (run with
+# pi-extensible-workflows). The Interviewer runs in the main pi session and speaks to
+# the user; every other role runs inside the workflow.
+
+name: requirements-analysis
+purpose: >
+  Through continuous conversation with a user, clarify the business terms against the
+  lightweight ontology and the user's problem, then answer four questions: who the user
+  is, what problem is solved, what method the user uses to solve it, and how to make the
+  experience best.
+
+roster:
+  - id: interviewer
+    location: main-session            # the only role that talks to the user
+    instructions: roles/interviewer.md
+    skills: [domain-modeling]         # glossary discipline
+    tools: [read, write, edit, bash]  # records interview notes; never answers for the user
+    handoff_out: handoffs/interview-notes.md
+
+  - id: ontologist
+    location: workflow
+    instructions: roles/ontologist.md
+    skills: [domain-modeling]
+    tools: [read, write, bash]
+    handoff_in: [handoffs/interview-notes.md]
+    handoff_out: [handoffs/term-review.md]
+
+  - id: framer
+    location: workflow
+    instructions: roles/framer.md
+    skills: [domain-modeling]
+    tools: [read, write, bash]
+    handoff_in: [handoffs/interview-notes.md, handoffs/term-review.md]
+    handoff_out: [handoffs/brief-draft.md]
+
+  - id: reviewer
+    location: workflow
+    instructions: roles/reviewer.md
+    skills: []
+    tools: [read, write, bash]
+    handoff_in: [handoffs/interview-notes.md, handoffs/term-review.md, handoffs/brief-draft.md]
+    handoff_out: [handoffs/review.md]
+
+ontology:
+  kind: lightweight
+  glossary: GLOSSARY.md                # repository glossary; the term discipline is domain-modeling's GLOSSARY format
+  top_level_categories: [user, problem, method, experience]
+  rules:
+    - Every business term in the brief has one canonical definition in the glossary; synonyms go under _Avoid_.
+    - A term the user uses differently from the glossary is a conflict, reported to the Interviewer, never silently redefined.
+    - A term with no definition yet is proposed by the Ontologist and confirmed by the user before it enters the brief.
+
+handoff_rules:
+  - Every handoff is a file in the run's state directory with a header (from, to, round, anchors) and is passed by path, never paraphrased.
+  - Interview notes quote the user verbatim; each utterance has a stable anchor `U<n>`. Corrections by the user are new utterances that cite the anchor they replace (`U7 replaces U4`).
+  - A role may not invent user statements. Anything not anchored to an utterance is marked `unverified`.
+  - The Reviewer's verdict ends the round: `done`, `revise_brief` (back to Framer, same round), or `ask_user` (questions go to the Interviewer).
+
+done_when:
+  - All four questions have an answer whose statements are each anchored to user utterances.
+  - Every business term in the brief is in the glossary or listed as pending user confirmation.
+  - The Reviewer records verdict `done`.
+
+outputs:
+  brief: docs/requirements/<topic>.md         # template: templates/requirement-brief.md
+  glossary_delta: docs/requirements/<topic>.glossary-delta.md
+  open_questions: docs/requirements/<topic>.md#open-questions
+
+budget:
+  default:
+    inner_rounds: 2      # Framer→Reviewer passes per workflow invocation
+    max_user_rounds: 5   # invocations of the workflow per topic
+  stop_when: [reviewer_done, max_user_rounds, user_declares_stop]
+
+fault_variants:                          # for #3 acceptance fixtures; swap the role's instructions
+  - id: role-level-term-miss
+    target: ontologist
+    instructions: roles/faults/ontologist.no-conflict-check.md
+    produces: a conflicting term passes into the brief (role-level fault)
+  - id: handoff-omitted-correction
+    target: interviewer
+    instructions: roles/faults/interviewer.omit-corrections.md
+    produces: a user correction is missing from interview notes (handoff fault)
