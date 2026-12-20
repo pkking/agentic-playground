@@ -23,6 +23,8 @@ U9: 不是，解决用户的什么问题就包含了用户要连续内存和可�
 
 U10: 团队应该意识到 用户给出的是方案，而不是需求 方案是怎么做 而需求描述的是我无法完成xx，但不用立刻考虑怎么做，因为怎么做是需求承接方要考虑到 用户只需要考虑遇到了什么问题，以及这个问题解决后怎么样是最好的体验（也就是why和what）
 
+U11: 问题出在分析需求的人没有按照上面4个问题的原来，来分析用户需要什么，也没有识别出这个常见的xy问题
+
 ## Corrections
 - U9 answers the Interviewer's question about the four questions; no utterance is replaced.
 
