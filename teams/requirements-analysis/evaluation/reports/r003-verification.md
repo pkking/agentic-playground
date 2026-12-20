@@ -35,3 +35,16 @@ Baseline v2: `main` team definition on fixture 02 (unchanged) and on the correct
 
 ## Next step suggested (maintainer decision)
 Either (1) re-run r003 two more times on both cases to settle the inconclusive criterion (no change to the team; Budget only), or (2) candidate r004 = r003 + `inner_rounds` 3, same cases, two repeats.
+
+## Addendum — repeats 3 and 4 (maintainer decision U20: two more repeat runs, team unchanged)
+
+| Case | r003 runs 1–4 | Baseline |
+|---|---|---|
+| flake-triage-bot | done (`8e292715…`), revise_brief (`a5da2aea…`), done (`1ed7d3f6…`), done (`b1590c81…`) → **3 / 4 done** | 2 / 2 done |
+| docs-search | done (`394e42af…`), ask_user (`24606b01…`), revise_brief (`89b4f8c0…`), revise_brief (`4168c991…`) → **1 / 4 done** | 0 / 2 done |
+
+Verdict by the suite's rule: still **inconclusive** (`verdict_matches` passes in some repeats and fails in others on both cases). Every other criterion passes in all 8 runs.
+
+**What the 8 runs show.** The r002 defect did not recur once: in every run the opening utterance is labelled statement by statement and the user-stated Functions stay in the brief. Of the 5 runs that did not reach `done`, 4 ended in `revise_brief` at the inner cap of 2 with the Reviewer writing that all remaining findings are fixable without the user; 1 (`docs-search` run 2) genuinely asked the user. The failure mode is now consistently "one Framer→Reviewer pass short", not a misuse of evidence.
+
+**Revised next step.** r004 = r003 + `inner_rounds` 3, evaluated with four repeat runs per case. Unlike r002, where the extra pass could not help because the defect was the mislabelling, here the extra pass addresses exactly the observed failure. Cost per run rises by at most one Framer→Reviewer pass.
