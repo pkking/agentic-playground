@@ -25,6 +25,8 @@ U10: 团队应该意识到 用户给出的是方案，而不是需求 方案是�
 
 U11: 问题出在分析需求的人没有按照上面4个问题的原来，来分析用户需要什么，也没有识别出这个常见的xy问题
 
+U12: 不需要知道是什么样的人，这个team的任务是把需求问清楚，不用看人下菜
+
 ## Corrections
 - U9 answers the Interviewer's question about the four questions; no utterance is replaced.
 
