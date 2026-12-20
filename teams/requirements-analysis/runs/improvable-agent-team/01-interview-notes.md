@@ -39,6 +39,10 @@ U16: 系统规格和规则是一样的，用系统规格统一
 
   (Answer to the Interviewer's term question: whether 系统规格 (U13) and 系统规则 (U15) are the same concept.)
 
+U17: 按建议来
+
+  (Assent to two Interviewer proposals: merge the nine settled terms into GLOSSARY.md; run a first improvement cycle on the team using this run's records as input.)
+
 ## Corrections
 - U9 answers the Interviewer's question about the four questions; no utterance is replaced.
 

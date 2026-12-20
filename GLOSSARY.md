@@ -87,3 +87,41 @@ The recommended outcome for a candidate: adopt, reject, or inconclusive. A human
 **Regression Case**:
 A task case, derived from a confirmed team failure, that is added to the evaluation suite so the same failure is caught in later cycles.
 _Avoid_: test case, fixture
+
+## Requirements analysis
+
+Terms for analysing a requirement with the person who brought it, and for the document the analysis produces.
+
+**Requirement**:
+A scenario described from the user's side: the user's series of actions and the result they accomplish, in the spirit of a user story.
+_Avoid_: User problem, real need
+
+**Function**:
+What the system provides seen as a black box: the output it gives for the user's input, so that the user can reach their business purpose.
+_Avoid_: Feature, capability
+
+**System Specification**:
+The non-functional description of a function, such as performance, concurrency and security. It is written from the user's side and must be aligned with the user.
+_Avoid_: System rule, non-functional requirement
+
+**Solution**:
+The "how": the concrete technical means of meeting a requirement, decided by the Requirement Carrier and not part of the Requirements Analysis Document.
+_Avoid_: Implementation, design
+
+**Requirement Carrier**:
+The party that decides on the Solution and carries it out.
+
+**Requester**:
+The person who brings a requirement to the analysis, often phrased as a Solution.
+_Avoid_: User (when the person is meant), customer
+
+**Requirements Analysis**:
+Helping the Requester discover the Requirement, the Function and the System Specification by working through four questions: who the user is, what problem is solved, how the user solves it, and what the best experience is once it is solved.
+_Avoid_: Intake, triage
+
+**Requirements Analysis Document**:
+The product of a Requirements Analysis: the Requirement, the Function, the System Specification, and the criterion of task success, each traceable to the Requester's own words.
+
+**XY Problem**:
+The situation in which a Requester states a Solution instead of a Requirement and the analysis follows the Solution.
+_Avoid_: Solution-first request
