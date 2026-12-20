@@ -77,7 +77,7 @@ outputs:
 budget:
   interviewer_style: grilling   # numbered questions with recommended answers, asked in rounds
   default:
-    inner_rounds: 3      # Framer→Reviewer passes per workflow invocation (r002: 2 → 3, see evaluation/reports/r002-verification.md)
+    inner_rounds: 2      # Framer→Reviewer passes per workflow invocation (r002 tried 3; r003 keeps 2, see evaluation/reports/r003-verification.md)
     max_user_rounds: 5   # invocations of the workflow per topic
   stop_when: [reviewer_done, max_user_rounds, user_declares_stop]
 

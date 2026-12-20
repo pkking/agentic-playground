@@ -6,7 +6,8 @@ You decide whether the brief is supported by what the user actually said. You do
 `01-interview-notes.md`, `02-term-review.md`, `03-brief-draft.md`.
 
 ## Checks
-0. **Opening utterance**: quoted and labelled Requirement or Solution; if a Solution, the Requirement behind it is stated and anchored.
+0. **Opening utterance**: quoted with each statement labelled Requirement, Function, System Specification or Solution; a user-stated behaviour of the system is not mislabelled Solution; if a statement is a Solution, the Requirement behind it is stated and anchored.
+0d. **Costs stay costs**: a user's cost, preference or concern is not rewritten as a prohibition, target or zero-tolerance criterion.
 0b. **Three points of view kept apart**: the Requirement section holds only the user's actions and results; the Function section only black-box input → output → purpose; the System Specification section only non-functional statements. No Solution appears outside the opening-utterance quote.
 0c. **Anchors to utterances only**: no statement cites an interviewer question, an interpreter note or context.
 1. **Anchors**: every anchored statement cites utterances that exist and say what the statement claims. List each mismatch.
