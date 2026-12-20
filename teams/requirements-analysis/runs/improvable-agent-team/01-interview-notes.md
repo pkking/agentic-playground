@@ -22,5 +22,11 @@ U6: 需求分析经常出现xy问题，比如先谈方案，不理解用户收�
 
 U7: 比如这个 https://github.com/opensourceways/backlog/issues/3337  需求提出来就说需要loop盘和静态打页，也不说目标和场景，最后发现不是需要loop盘，而是需要一个可写入到区域（文件，块设备，fs都可以）做kv cache，另外不一定需要静态大页，需要的是能让每个pod都能分配到固定大小的连续内存
 
+U8: 问题偏离了用户的核心问题，导致花了很多时间在研究如何配置loop和静态大页，实际不需要做这个，用户这样要求是因为这是这个功能的一个example里写的 但是结合infra本身的情况 要实现临时pod里的临时存储和内存连续保证 不一定需要这两个方案，这是典型的xy问题https://zh.wikipedia.org/wiki/XY%E9%97%AE%E9%A2%98
+
+U9: 不是，解决用户的什么问题就包含了用户要连续内存和可写的大空间存储，只是用户误以为自己需要的是loop盘，这是需求分析里需要做的 帮助用户发现真实的需求
+
+U10: 团队应该意识到 用户给出的是方案，而不是需求 方案是怎么做 而需求描述的是我无法完成xx，但不用立刻考虑怎么做，因为怎么做是需求承接方要考虑到 用户只需要考虑遇到了什么问题，以及这个问题解决后怎么样是最好的体验（也就是why和what）
+
 ## Context gathered by the Interviewer (not user utterances)
 - U7's link, opensourceways/backlog#3337 "[需求] vllm-ascend 池化用例需求" (2026-12-10, requester 123-prog): the body's "场景说明" lists only two solutions — create loop-device resources and assign them to runners; create static huge-page resources and assign them to runners. Acceptance: "支撑池化用例流水线上线". No goal or usage scenario is stated.

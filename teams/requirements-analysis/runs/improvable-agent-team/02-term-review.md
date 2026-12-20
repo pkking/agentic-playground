@@ -1,157 +1,112 @@
-from: ontologist | to: framer, interviewer | round: 2 | pass: 1
-topic: improvable-agent-team
+from: ontologist | to: framer, interviewer | round: 3 | pass: 1
 
-Inputs: `01-interview-notes.md` U1–U7 (no corrections). Glossary: `GLOSSARY.md` (unchanged since round 1). The round-1 delta (`docs/requirements/improvable-agent-team.glossary-delta.md`) is still proposed and unmerged, so every term proposed in round 1 keeps its round-1 status here; only anchors and notes are updated.
+Input: `01-interview-notes.md` (U1–U10), `GLOSSARY.md` (Agent Team Improvement).
 
-## Term review
+Note on the input: U8 sits under "Context gathered by the Interviewer (not user utterances)" but is numbered like an utterance, and U9 ("不是，…") reads as the user answering it. I treated U7's link summary and U8 as interviewer context, U9–U10 as user utterances. No definition below rests on U8 alone.
 
-| term | anchors | status | proposed definition | question for user |
-|---|---|---|---|---|
-| Agent Team (agent team) | U2, U3 | defined | (glossary) A fixed roster of agents with distinct roles that complete a task class together. | — |
-| Improvable Agent Team (可改进的agent team) | U3 | missing (proposed round 1) | An agent team whose team definition can be revised through improvement cycles, each cycle measured against an evaluation suite and a baseline. *unverified: the mechanism comes from the glossary, not from an utterance.* | (carried) Does "可改进" mean the glossary's improvement cycle (diagnosis → team revision → verification), or something lighter, e.g. editing the team definition by hand? |
-| Requirements Analysis Team (分析用户需求的agent team) | U3 | missing (proposed round 1) | The agent team to be built in this repository: it converses with the user about a requirement, clarifies business terms, and answers the four questions. | (carried) Is this team itself the improvable agent team, or only the subject on which improvement is experimented? |
-| Requirements Analysis (需求分析) | U5, U6 | missing | The activity of clarifying a requirement with its user and answering the four questions. The user judges it by its outcome: it is not wanted when it turns into an XY problem (U5, U6). | — |
-| XY Problem (xy问题) | U6, U7 | missing | A requirements analysis that starts from a solution proposal instead of the user's problem: it discusses the proposal first, does not understand the user benefit, states no scenario, ignores how the result is used and what the experience is, and sinks into implementation (U6). U7 is the user's example. | — |
-| Solution Proposal (方案) | U6, U7 | missing | A concrete answer proposed for a requirement, e.g. "create loop-device resources and assign them to runners" (U7). In a good requirements analysis it is discussed only after user benefit, scenario, use and experience are understood. | Is the "方法" of "用户用什么方法解决" (U3) a 方案 discussed at the right time, or a different kind of thing? |
-| Implementation (实现) | U6 | missing | The building of a solution proposal. A requirements analysis that starts from the proposal "陷入实现中" (U6). | — |
-| User Benefit (用户收益 / 目标) | U6, U7 | ambiguous | canonical: **User Benefit**. What the user gains when the problem is solved; what a requirements analysis must understand before any proposal (U6). In U7 the same thing seems to be called "目标" ("也不说目标"). | Are "用户收益" (U6) and "目标" (U7) the same thing? Is the benefit part of "解决什么问题", or a separate question? |
-| Scenario (场景) | U6, U7 | missing | The concrete situation in which the user has the problem and would apply the method: who, when, doing what. A requirements analysis must state it before any proposal (U6, U7). | The four questions (U3) do not name 场景. Is the scenario part of "用户用什么方法解决", or a fifth thing the analysis must answer? |
-| How It Is Used (如何用) | U6 | ambiguous | Possibly the same as **Method** (U3 "用户用什么方法解决"): how the user applies the method in the scenario. *unverified: U6 only says it is neglected today.* | Is "如何用" the same question as "用户用什么方法解决", or a part of the scenario? |
-| Requirement (需求 / 用户需求) | U1, U3, U5, U6, U7 | ambiguous | canonical: **Requirement**. The thing a user brings to a requirements analysis: a want or need, clarified until the four questions are answered. *unverified: the user never says what a finished requirement looks like.* | In U7 the requirement is a written issue in another repository; in U3 the team talks with the user. Does the team analyse written requirements (issues) as well as conversation? And when is a requirement "done" — when all four questions have answers and no proposal has been discussed before them? |
-| Ontology (本体论) | U3 | missing (proposed round 1) | The team's shared vocabulary for a requirement: the repository glossary (`GLOSSARY.md`) plus the four top-level categories user, problem, method, experience. *unverified: taken from `roles/ontologist.md`.* | (carried) Does "按照本体论" mean the glossary plus the four categories, or a fuller ontology (relations, hierarchy)? |
-| Business Term (业务术语) | U3 | missing (proposed round 1) | A noun or noun phrase carrying domain meaning that the user uses when describing a requirement; each is recorded in the glossary with a definition and an avoid list. | — |
-| User (用户) | U3 | missing (proposed round 1) | The person or role on whose behalf the problem is solved; the answer to "用户是谁". | (carried, reviewer Q2) Is the user only you, or also the people who will later bring requirements? |
-| User Problem (用户问题) | U3 | missing (proposed round 1) | The problem the user wants solved; the answer to "解决什么问题". | (carried, reviewer Q3) What does the absence of a requirements analysis team cost you now? |
-| Method (方法) | U3 | missing (proposed round 1) | The way the user solves or wants to solve the user problem; the answer to "用户用什么方法解决". | (carried) Current workaround, or the method the new solution should offer? See also Solution Proposal. |
-| User Experience (用户体验 / 体验 / 体验最佳) | U1, U3, U6 | ambiguous (proposed round 1) | canonical: **User Experience**. What the user goes through when applying the method to the problem; the target captured by "怎么做到体验最佳" (U3). U6 adds only that it is ignored today. | (carried, reviewer Q1) U1 asked to discuss the final experience; no description is recorded yet. What should happen, start to finish, for the experience to be best? |
-| Blocker | U4 | missing (proposed round 1) | An obstacle that stops a requirements analysis run from proceeding, recorded as an issue so the work can be resumed later. *unverified.* | (carried) Which things count as a blocker, and which blocker is "当前这个 blocker" (U4)? |
-| Issue | U4, U7 | ambiguous | canonical: **Issue**. Two uses appear: (a) a tracked record that captures a blocker and how to resume the work (U4); (b) the place where a requirement is raised, as in the linked issue (U7). Proposed: keep (a) as the glossary meaning and call (b) a *requirement issue* only if the user confirms the team reads requirements from issues. *unverified for both.* | Is an issue for you a record for resuming blocked work (U4), the place where requirements are raised (U7), or both? |
-| Resume (重新开始) | U4 | missing (proposed round 1) | Picking a requirements analysis run back up after a blocker, starting from the recorded issue. *unverified.* | (carried) Continue from where the run stopped, or start the analysis over? |
+## Term table
 
-Conflict check against `GLOSSARY.md`: no `conflict`. **Agent Team** is the only glossary term the user uses and is used consistently. Two near-misses, recorded so the framer does not trip over them:
-- "需求分析" (U5, U6) is not the glossary's *Diagnosis Report* (whose _Avoid_ list contains "analysis"): the user means clarifying a requirement, not diagnosing a team run. No conflict.
-- "实验" (U3) means "try out / pilot"; the glossary uses *experiment* only inside *Verified Finding*. The framer should keep the user's word in quotes and not write "experiment" for the pilot.
+| term | category | anchors | status | proposed definition | question for user |
+|---|---|---|---|---|---|
+| agent team (Agent Team) | method | U2, U3, U10 | defined | Glossary: a fixed roster of agents with distinct roles that complete a task class together. | U10 "团队应该意识到" — is 团队 the new agent team, or the people who analyse requirements today? |
+| 可改进的 agent team (Improvable Agent Team) | method | U3 | missing | An agent team whose team definition is revised through improvement cycles (this glossary). Here it is the trial requirement on which the new team is tried out. | none |
+| 需求分析 (Requirements Analysis) | problem | U3, U5, U9 | missing | Turning what a user says into a requirement: clarifying business terms against the ontology and answering the four questions, so that solutions are traced back to the problem they hide. | none |
+| 需求分析团队 (Requirements Analysis Team) | method | U3 | missing | The agent team to be built in this repository, whose task class is requirements analysis: it keeps a conversation with the user, clarifies business terms per the ontology, and answers the four questions. | none |
+| 本体论 (Ontology) | method | U3 | missing | The lightweight ontology used to question a requirement in order: the four top-level categories (user, problem, method, experience) plus the glossary of business terms. | none |
+| 业务术语 (Business Term) | method | U3 | missing | A noun or noun phrase the user uses that carries domain meaning; checked against the glossary as defined, conflict, missing, or ambiguous. | none |
+| 四个问题 (Four Questions) | method | U3 | missing | The four questions an analysis must answer: who the user is, what problem they cannot solve, what method they use to solve it, and what makes the experience best. One per ontology category. | see 方法 |
+| 需求 (Requirement) | problem | U3, U5, U9, U10 | missing | A description of something the user cannot accomplish ("我无法完成 xx") together with the experience they want once it is solved, stated without prescribing how. How it is met belongs to the requirement carrier. | none |
+| 用户问题 | problem | U3, U9, U10 | ambiguous | Used both for the requirement itself (U9, U10) and as a topic of the interview (U3). Canonical: 需求 (Requirement). Also reads as "a question the user asks". | OK to drop 用户问题 as a term and keep only 需求? |
+| 方案 (Solution) | method | U6, U10 | missing | A specific way of meeting a requirement; the "how", owned by the requirement carrier. When the user offers one, it is a lead to the requirement behind it, not the requirement. | none |
+| 实现 | method | U6, U10 | ambiguous | Same "how" side as 方案 (U6 "陷入实现", U10 "怎么做"). Canonical: 方案 (Solution). | Are 方案 and 实现 one term for you, or is 实现 only the carrying-out of a 方案? |
+| 方法 | method | U3 | ambiguous | U3's third question says the user's method matters; U10 says the user need not think about how. Proposal: 方法 = the user's own way of solving or using the result (workaround, steps they take), distinct from 方案 = the carrier's how. | Is that the meaning of "用户用什么方法解决"? Or should the third question be dropped/rewritten given U10? |
+| XY 问题 (XY Problem) | problem | U6, U9 | missing | A requirements-analysis failure in which the user states a solution already chosen (U9: loop 盘) instead of the problem behind it, so the analysis pursues the solution and misses the real requirement. | none |
+| 场景 (Scenario) | problem | U6, U7 | missing | The concrete situation in which the user meets the problem and will use whatever meets it; a requirement is incomplete without one. | none |
+| 目标 | problem | U7 | ambiguous | Sits between 需求 (what the user cannot accomplish) and 用户收益 (why it matters). | Is 目标 the same as 需求, the same as 用户收益, or a third thing? |
+| 用户收益 (User Benefit) | experience | U6 | missing | What the user gains when the requirement is met; the reason the problem is worth solving. | see 目标 |
+| 用户体验 / 体验最佳 (User Experience) | experience | U1, U3, U6, U10 | missing | What it is like for the user once the requirement is met: how they go about using the result and how good that is. The analysis starts from this end state (U1). | U5 "不是我想要的" — what does the wanted experience of an analysis look like for you? |
+| 如何用 | experience | U6 | ambiguous | Listed next to 体验 in U6 as if separate. Canonical: fold into 用户体验. | Is "如何用" a separate question from "体验怎么样"? |
+| 用户 | user | U1, U3, U6, U9, U10 | ambiguous | Two senses: the person the team keeps talking with (U3) and the person whose problem and experience the requirement describes (U3 "用户是谁", U10). Proposal: 用户 = the latter; a second term if the two can differ. | Is the person you interview always the user of the requirement? If not, what do you call the first? |
+| 需求承接方 (Requirement Carrier) | user | U10 | missing | The party that receives a requirement and decides how to meet it. | none |
+| 实验 (Trial) | shared | U3 | missing | A run of the new requirements analysis team on a real requirement (this repository's improvable-agent-team requirement) to see whether the result is what the user wants. Not an improvement-cycle experiment that confirms a hypothesis. | Confirm this reading of 实验. |
+| blocker / issue / 重新开始 (Blocker) | shared | U4 | missing | An obstacle that stops a requirements analysis before it is finished, recorded so that the analysis can be taken up again. *unverified*: where it is recorded (issue vs run record) and whether "重新开始" means resume or start over. | Where should a blocker and the restart point be recorded, and does 重新开始 mean continue from there or begin again? |
+| loop 盘, 静态大页, kv cache, pod, 可写入区域, 连续内存 | shared | U7, U9 | missing | Terms of the example requirement (vllm-ascend pooling), not of this requirement. Proposed: do not add to the glossary. | none |
 
-### Vocabulary inside the U7 example (quoted, not glossary candidates)
-
-These are the subject-matter words of the linked requirement, not terms of this topic. The framer should quote them as the user's words and not promote them to the glossary. They are listed because they show the XY structure the user means.
-
-| role in the XY problem | the user's words (U7) |
-|---|---|
-| Proposal discussed too early (Y) | loop盘 (loop devices), 静态大页 (static huge pages) |
-| The underlying need (X) | 一个可写入的区域（文件、块设备、fs 都可以）做 kv cache; 能让每个 pod 都分配到固定大小的连续内存 |
-| Neglected context | 目标, 场景 |
-| Surrounding vocabulary | pod, 块设备, fs, runner, 池化用例 (in the issue title; "用例" there means a test case, not a business term) |
-
-### Notes for the framer
-
-- U5 and U6 are the first problem-shaped statements in this topic. They describe the user's *current* requirements analysis (the method in use today), not the agent team: its outcome "不是我想要的" (U5) and the four things it neglects — 用户收益, 场景, 如何用, 体验 — plus the two places it goes wrong — 先谈方案 and 陷入实现 (U6). U7 is the worked example.
-- U6 maps onto the four questions of U3: 用户收益 → problem; 如何用 → method; 体验 → experience. 场景 has no counterpart among the four questions (see the question on Scenario).
-- U7's requirement is a written issue in another repository (`opensourceways/backlog#3337`). U3's team converses with the user. Do not assume the team reads issues; the question is posed above.
-- "目标" appears in two senses: the team's goal (U3, "这个team的目标") and the requirement's goal (U7). Only the second is related to User Benefit.
-- Categories: User → user; User Problem, XY Problem, User Benefit → problem; Method, How It Is Used, Requirements Analysis, Agent Team, Improvable Agent Team, Requirements Analysis Team → method; User Experience → experience; Requirement, Ontology, Business Term, Solution Proposal, Implementation, Scenario, Blocker, Issue, Resume → shared.
+Related glossary terms the user did not name but that the utterances bear on: **Team Run** and **Run Record** (U3 "持续交流", U4 "重新开始"). Their glossary meanings stand; whether one team run spans a multi-round conversation and whether a run record must allow resuming is a question below, not a conflict.
 
 ## Glossary delta
 
-Entries from round 1 are repeated unchanged (still unmerged) and marked *(round 1)*. New entries come from U5–U7.
+**Requirement** (需求):
+A description of something the user cannot accomplish ("我无法完成 xx") together with the experience they want once it is solved, stated without prescribing how. How it is met belongs to the requirement carrier.
+_Avoid_: 用户问题, 方案 (when it describes a how)
 
-**Requirements Analysis**:
-The activity of clarifying a requirement with its user and answering the four questions: who the user is, what problem is solved, what method the user uses, and how the experience is at its best.
-_Avoid_: requirement gathering, intake, elicitation
+**Solution** (方案):
+A specific way of meeting a requirement; the "how", owned by the requirement carrier. A solution offered by the user is a lead to the requirement behind it, not the requirement itself.
+_Avoid_: 实现, 需求 (when it describes a how)
 
-**XY Problem**:
-A requirements analysis that starts from a solution proposal instead of the user's problem: it discusses the proposal first, does not understand the user benefit, states no scenario, ignores how the result is used and what the experience is, and sinks into implementation.
-_Avoid_: solution-first discussion, premature design, 方案先行
+**Requirement Carrier** (需求承接方):
+The party that receives a requirement and decides how to meet it.
+_Avoid_: 实现方, 开发方
 
-**Solution Proposal**:
-A concrete answer proposed for a requirement. In a requirements analysis it is discussed only after the user benefit, the scenario, how the result is used and the experience are understood.
-_Avoid_: solution, design, implementation plan, 方法
+**Scenario** (场景):
+The concrete situation in which the user meets the problem and will use whatever meets it. A requirement is incomplete without one.
+_Avoid_: —
 
-**Implementation**:
-The building of a solution proposal; where a requirements analysis ends up when it starts from the proposal.
-_Avoid_: coding, build, development work
+**User Benefit** (用户收益):
+What the user gains when a requirement is met; the reason the problem is worth solving.
+_Avoid_: 用户价值
 
-**Scenario**:
-The concrete situation in which the user has the problem and would apply the method: who, when, doing what.
-_Avoid_: use case, context, case
-_unverified (placement: not among the four questions of U3)_
+**User Experience** (用户体验):
+What it is like for the user once a requirement is met: how they go about using the result and how good that is. "体验最佳" is the fourth question asked about it, not a separate term.
+_Avoid_: 如何用 (as a separate term), 最佳体验
 
-**User Benefit**:
-What the user gains when the problem is solved; what a requirements analysis must understand before any solution proposal.
-_Avoid_: goal, 目标, value, ROI
-_ambiguous: "目标" (U7) may be a synonym or a different thing; see questions_
+**XY Problem** (XY 问题):
+A requirements-analysis failure in which the user states a solution they have already chosen instead of the problem behind it, so the analysis pursues the solution and misses the real requirement. It is caught by asking what the user cannot accomplish and in which scenario.
+_Avoid_: 需求偏差, 偏题
 
-**Requirement** *(round 1)*:
-What a user brings to the requirements analysis team: a want or need, clarified until the four questions are answered.
-_Avoid_: user requirement, request, feature
-_unverified_
+**Requirements Analysis** (需求分析):
+The activity of turning what a user says into a requirement: clarifying business terms against the ontology and answering the four questions, so that solutions are traced back to the problem they hide.
+_Avoid_: 需求调研, 需求收集
 
-**Ontology** *(round 1)*:
-The shared vocabulary used to clarify a requirement: the repository glossary plus the four top-level categories user, problem, method, experience.
-_Avoid_: domain model, taxonomy
-_unverified_
+**Four Questions** (四个问题):
+The four questions a requirements analysis must answer: who the user is, what problem they cannot solve, what method they use to solve it, and what makes the experience best. One per ontology category.
+_Avoid_: 四要素, 4W
 
-**Business Term** *(round 1)*:
-A noun or noun phrase carrying domain meaning that the user uses; each is recorded in the glossary with a definition and an avoid list.
-_Avoid_: keyword, concept, entity
+**Ontology** (本体论):
+The lightweight ontology used to question a requirement in order: the four top-level categories (user, problem, method, experience) plus the glossary of business terms.
+_Avoid_: 本体模型, taxonomy
 
-**User** *(round 1)*:
-The person or role on whose behalf a problem is solved; the answer to "who is the user".
-_Avoid_: persona, stakeholder, customer
+**Business Term** (业务术语):
+A noun or noun phrase the user uses that carries domain meaning, checked against the glossary as defined, conflict, missing, or ambiguous.
+_Avoid_: 关键词, 实体
 
-**User Problem** *(round 1)*:
-The problem the user wants solved; the answer to "what problem is being solved".
-_Avoid_: pain point, need, use case
+**Requirements Analysis Team** (需求分析团队):
+The agent team to be built in this repository, whose task class is requirements analysis: it keeps a conversation with the user, clarifies business terms per the ontology, and answers the four questions.
+_Avoid_: 需求 team, interviewer team
 
-**Method** *(round 1)*:
-The way the user solves, or wants to solve, the user problem; the answer to "what method does the user use".
-_Avoid_: solution, approach, workflow, how it is used _(the last pending the question on 如何用)_
+**Improvable Agent Team** (可改进的 Agent Team):
+An agent team whose team definition is revised through improvement cycles as described in this glossary.
+_Avoid_: 自改进团队, self-improving team
 
-**User Experience** *(round 1)*:
-What the user goes through when applying the method to the user problem; the target described by "how is the experience at its best".
-_Avoid_: experience, UX, best experience, 体验最佳
+**Trial** (实验):
+A run of the requirements analysis team on a real requirement, to see whether the result is what the user wants. Not an experiment inside an improvement cycle.
+_Avoid_: experiment (reserve for improvement-cycle experiments)
 
-**Improvable Agent Team** *(round 1)*:
-An agent team whose team definition can be revised through improvement cycles, each measured against an evaluation suite and a baseline.
-_Avoid_: self-improving team, adaptive team
-_unverified_
+**Blocker** (blocker) — *unverified*:
+An obstacle that stops a requirements analysis before it is finished, recorded together with the point from which the analysis can be taken up again.
+_Avoid_: 障碍, obstacle
 
-**Requirements Analysis Team** *(round 1)*:
-The agent team that converses with a user to clarify a requirement: it resolves business terms through the ontology and answers the four questions user, problem, method, experience.
-_Avoid_: intake team, interview agent
-
-**Blocker** *(round 1)*:
-An obstacle that stops a requirements analysis run from proceeding, recorded as an issue so the work can be resumed later.
-_Avoid_: obstacle, failure, stuck state
-_unverified_
-
-**Issue** *(round 1, now ambiguous)*:
-A tracked record in the repository's issue tracker that captures a blocker or open question and how to resume the work.
-_Avoid_: ticket, bug, note
-_unverified; a second use — the place where a requirement is raised (U7) — is pending the user's answer_
-
-**Resume** *(round 1)*:
-Picking a requirements analysis run back up after a blocker, starting from the recorded issue.
-_Avoid_: restart, rerun, reopen
-_unverified_
+Not added: loop 盘, 静态大页, kv cache, pod, 可写入区域, 连续内存 (example-domain terms, U7/U9).
 
 ## Questions for the user
 
-New in round 2 (from U5–U7):
-
-1. **方案 vs. 方法** — You criticise analyses that "先谈方案" (U6). Is the "方法" in "用户用什么方法解决" (U3) a 方案 discussed at the right time, or a different kind of thing? And what must be understood before a 方案 may be discussed?
-2. **用户收益 vs. 目标** — Are "用户收益" (U6) and "目标" (U7) the same thing? Is the user benefit part of "解决什么问题", or a separate question the analysis must answer?
-3. **场景** — You list 场景 among the things a requirements analysis must not skip (U6, U7), but the four questions (U3) do not name it. Is the scenario part of "用户用什么方法解决", or a fifth question?
-4. **如何用** — Is "不考虑如何用" (U6) the same question as "用户用什么方法解决" (U3), or a part of the scenario?
-5. **Requirement** — In your example the requirement is a written issue in another repository (U7); in U3 the team talks with the user. Will the team analyse written requirements (issues) as well as conversation? And is a requirement "done" when the four questions are answered and no 方案 was discussed before them?
-6. **Issue** — Is an issue for you a record for resuming blocked work (U4), the place where requirements are raised (U7), or both?
-
-Carried from round 1 (the reviewer's round-1 questions, none answered by U5–U7):
-
-7. **User Experience** — You opened with "先讨论这个需求最终的用户体验是什么样子的" (U1). U6 says only that the experience is ignored today. What should happen, from start to finish, for the experience to be best?
-8. **User** — Is the user only you (the person building the team), or also the people who will later bring requirements to the team?
-9. **What problem is solved / Improvable Agent Team** — What does having no agent team cost you now? And does "可改进" mean the glossary's improvement cycle (diagnosis → team revision → verification), or simply editing the team definition by hand?
-10. **Requirements Analysis Team** — Is the team itself the improvable agent team, or only the subject on which improvement is tried?
-11. **Method** — "用户用什么方法解决": the user's current workaround, or the method the new solution should offer?
-12. **Ontology** — "按照本体论问清楚": the glossary plus the four categories, or a richer ontology?
-13. **Blocker, Issue, Resume** — Which blocker is "当前这个 blocker" (U4)? What must an issue record so the work can be resumed, and should "重新开始" continue from where the run stopped or start over?
+1. 用户 has two senses in U3 — the person the team talks with, and the person whose problem and experience the requirement describes. Are they always the same person? If not, what is the first one called?
+2. U3's third question is "用户用什么方法解决", but U10 says the user should not think about how. Is 方法 the user's own way of solving or using the result (distinct from 方案, the carrier's how), or should the third question be changed?
+3. Are 方案 and 实现 one concept (the "how") to you, or is 实现 only the carrying-out of a 方案?
+4. U7 lists "目标和场景" — is 目标 the same as 需求 (what the user cannot accomplish), the same as 用户收益 (why it matters), or a third thing?
+5. In U6, is "如何用" a separate question from "体验怎么样", or one thing?
+6. U4: where should a blocker and the restart point be recorded — a GitHub issue, or the team's own record of the run — and does "重新开始" mean continue from there or start over?
+7. U10 "团队应该意识到" — is 团队 the new agent team, or the people doing requirements analysis today?
+8. U3 "来实验" — does 实验 mean trying the new team out on this repository's own requirement, not an improvement-cycle experiment?
+9. U3 "持续交流" — does one run of the team cover the whole multi-round conversation with the user, across sessions?
+10. U5 "需求分析后不是我想要的" — what would a result you do want look like? (for the interviewer)
