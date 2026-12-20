@@ -1,124 +1,99 @@
+from: framer | to: reviewer | round: 1 | topic: docs-search | anchors: U1–U15
+
 # Glossary delta — docs-search
 
-Status: proposed, pending user confirmation (round 1, Ontologist pass 2).
-Source: `teams/requirements-analysis/runs/docs-search/02-term-review.md` (round 1).
-First delta for this topic. None of these entries has been merged into `GLOSSARY.md`. The only `GLOSSARY.md` terms used as defined are **Requester**, **User** and **Solution**; they are not changed here. Every entry below is new to the glossary (`missing` or `ambiguous` in the Ontologist's table) and appears under its proposed canonical name; every entry waits for the user's confirmation. There are no `conflict` entries in this round.
+Status: **proposed (pending confirmation)** — round 1. 本文件里的任何条目都还没有并入 `GLOSSARY.md`；每一条只有在用户确认之后才成为术语表条目。
+Source: `teams/requirements-analysis/runs/docs-search/02-term-review.md`（Ontologist, round 1）
+Brief: `teams/requirements-analysis/runs/docs-search/03-brief-draft.md`
 
-Provenance notes:
-- U3 was replaced by U8; no definition rests on U3. The problem is not "body is not matched" but "body is matched by whole word with incorrect Chinese segmentation".
-- U1 (Elasticsearch cluster, three nodes, Chinese-analysis plugin) is the Requester's Solution, not a requirement. Its words are kept as entries (**Elasticsearch Cluster**, **Chinese Segmentation Plugin**) so the brief can name the Solution, and the Requirement does not depend on them (Ontologist Q5).
-- U6 ("搜索接口") is read with U13/U14 as a constraint on **Site Search** as the user sees it, not on a backend interface alone (Ontologist Q1).
-- Two time terms have unverified names (**Results Appear Time**, **Time To Find The Target Page**); they are marked `unverified name`. **Version Filter** is marked `unverified` for one part of its definition (Q3).
-- Anchors are utterance numbers in `01-interview-notes.md`.
+说明：
+- `GLOSSARY.md`（agent-team / requirements-analysis 词汇）里没有任何文档站领域的术语，所以下面每一条都是新的、**提议的**；Ontologist 本轮没有发现任何 `conflict`。
+- 用户在话语里自己给出含义的词：**当前版本** [U11]、**前五条**（"排在前面"）[U12]、**第一页** [U14]；它们的定义不需要另行确认，名字仍是提议名。
+- 其余条目的定义是 Ontologist 根据话语提出的，待用户确认。各条目后面括号里是 Ontologist 的状态。
+- 不收录：U1 的 Elasticsearch 集群 / 三个节点 / 中文分词插件，以及 U8 对今天匹配方式及其原因的描述，都是 Solution（今天的技术手段或提议的技术手段），不是本需求的业务术语；它们只出现在简报开头话语的引用和标注里。U6 的"搜索接口"同样是对技术手段的称呼，只用来锚定 System specification 里的响应时间陈述。
+- 更正：U3 已被 U8 取代。没有任何条目以 U3 为锚点。
+- 锚点是 `teams/requirements-analysis/runs/docs-search/01-interview-notes.md` 里的话语编号。
 
-## Glossary delta
+## 使用文档站的人
 
-### user
+**开发者 (Developer)** *(pending confirmation; ambiguous — 规范名，"社区开发者"是同一种人)*:
+遇到问题时打开文档站、查找内容来解决问题的人。"社区"只说明这个人在团队之外。本需求里所说的"用户"都指开发者。 [U2, U4, U11]
+_Avoid_: 社区开发者, 用户, User
 
-**Community Developer (社区开发者)**:
-The external developer who reads the documentation site to solve a problem with the product. Not a member of the team that maintains the site.
-_Avoid_: 开发者 (when the reader is meant), 用户
+**文档站 (Docs Site)** *(pending confirmation; missing)*:
+发布出去、供开发者查阅内容的文档网站。它是本次要改动的东西，搜索功能是其中的一部分。 [U1, U2, U4, U11, U13]
+_Avoid_: 站点, 官网, docs
 
-### problem
+## 文档站上的内容
 
-**Title (标题)**:
-The title field of a documentation page, one of the two fields the Site Search matches against. [U3→U8]
-_Avoid_: 文档标题, 页面标题 (when the field is meant)
+**文档页面 (Doc Page)** *(pending confirmation; missing)*:
+文档站上的一个页面。它有一个标题和一个正文，并且恰好属于一个版本。 [U2, U4, U5, U7, U12, U13]
+_Avoid_: 文档, 文章, page, 页面（单独使用时）
 
-**Body (正文)**:
-The body text of a documentation page, the second field the Site Search matches against and the source of a Hit Excerpt.
-_Avoid_: 内容, 文本, 正文内容
+**标题 / 正文 (Title / Body)** *(pending confirmation; missing)*:
+文档页面的两段可搜索的文字。搜索要能在两段里都找到词 [U8]；命中段落是从正文里截出来的 [U9]。 [U8, U9]
+_Avoid_: 内容, 文本, content
 
-**Whole-word Match (整词匹配)**:
-The current matching mode of the Site Search: a query matches only when it equals a whole word in the Title or Body, so a query that is part of a longer word or sentence finds nothing.
-_Avoid_: 全词匹配
+**普通文档页面 (Ordinary Doc Page)** *(pending confirmation; missing)*:
+不是从搜索结果点开、而是直接打开的文档页面。今天打开一个这样的页面大概需要两秒；它是搜索响应速度的参照。 [U13]
+_Avoid_: 现在的页面, 普通页面
 
-**Chinese Word Segmentation (中文分词)**:
-Splitting Chinese text into words so that a query can match a part of a sentence. The user states the documentation site currently does this incorrectly, causing missed hits in Title and Body.
-_Avoid_: 中文分析, 分词 (when the segmentation of Chinese is meant)
+**版本 (Version)** *(pending confirmation; missing)*:
+文档的一个发布版次（例如 v1.x、v2.x）。每个文档页面都属于某一个版本。 [U2, U4, U7, U10, U11, U12]
+_Avoid_: 文档版本, release
 
-### method
+**当前版本 (Current Version)** *(pending confirmation; missing — 含义由用户在 U11 给出)*:
+开发者在文档站上当前选中的版本；没有选的时候，就是最新发布版本。 [U4, U10, U11, U12]
+_Avoid_: 选中版本, 正确版本, 正确的版本
 
-**Docs Site (文档站)**:
-The documentation site the team publishes for Community Developers, with one page set per Version.
-_Avoid_: 文档网站, 官网
+**最新发布版本 (Latest Released Version)** *(pending confirmation; missing)*:
+最近发布的那个版本。它是默认的当前版本。 [U11]
+_Avoid_: 最新版本, 默认版本
 
-**Docs Page (文档页面)**:
-A single page of the Docs Site as it is today, not a search result. Reference for latency: about two seconds to open.
-_Avoid_: 现在的页面, 普通页面 (when the latency reference is meant)
+**旧版本页面 (Old-Version Page)** *(pending confirmation; missing)*:
+所属版本不是当前版本的文档页面。 [U2, U7, U12]
+_Avoid_: 旧版本的页面, 旧文档, 过期页面
 
-**Site Search (站内搜索)**:
-The search function inside the Docs Site: the Community Developer types a query into the Search Box and receives a ranked list of documentation pages. "搜索接口" (U6) is the backend call behind it; the latency constraint in U6/U13/U14 belongs to Site Search as the user sees it, not only to the interface (Q1).
-_Avoid_: 搜索功能, 搜索接口 (when the whole function is meant)
+**下线 (Taken Offline)** *(pending confirmation; missing)*:
+一个版本（以及它的文档页面）不再发布、不再支持的状态。已下线的旧版本页面不能排在搜索结果的前五条 [U7, U12]。已下线的页面是否还能出现在搜索结果里，用户没有说，待确认。 [U7, U12]
+_Avoid_: 下架, 过期, deprecated
 
-**Search Box (搜索框)**:
-The text input on the Docs Site where the Community Developer enters a query (a sentence or a few words).
-_Avoid_: 搜索栏, 搜索输入框
+**目标页面 (Target Page)** *(pending confirmation; ambiguous — 规范名；"解决页面""正确版本的页面"指同一种页面)*:
+真正能解决开发者查询背后那个问题的文档页面，并且属于开发者所需要的版本。 [U4, U5, U14]
+_Avoid_: 解决页面, 正确版本的页面, 想要的页面, 想要的内容
 
-**Chinese Segmentation Plugin (中文分词插件)**:
-An add-on to the search engine that performs Chinese Word Segmentation. Part of the Solution proposed in U1.
-_Avoid_: 分词器 (when the plugin is meant)
+**命中段落 (Hit Passage)** *(pending confirmation; missing)*:
+文档页面正文里与查询相匹配的那一部分。它显示在搜索结果里，让开发者不用点开页面就能判断是不是自己要的。 [U9, U15]
+_Avoid_: 摘要, snippet, 命中的正文, 高亮
 
-**Elasticsearch Cluster (Elasticsearch 集群)**:
-The search engine proposed by the Requester in U1 (preferred: three nodes). A Solution; the Requirement does not depend on it (Q5).
-_Avoid_: ES, 搜索引擎 (when this specific product is meant)
+## 搜索
 
-### shared
+**搜索功能 (Docs Search)** *(pending confirmation; missing — 规范名；"站内搜索"是同一件事的用户侧说法)*:
+文档站的一项功能：接收开发者输入的查询，返回搜索结果，也就是一个排好序的文档页面列表。 [U2, U9]
+_Avoid_: 站内搜索, 搜索（指这项功能时）, search box（指这项功能时）
 
-**Version (版本)**:
-A published release of the product that has its own set of documentation pages; the Docs Site lets the Community Developer select one.
-_Avoid_: 文档版本, 产品版本 (when not needed to disambiguate)
+**搜索框 (Search Box)** *(pending confirmation; missing)*:
+文档站上开发者输入查询的地方。 [U4, U8]
+_Avoid_: 搜索栏, 输入框
 
-**Current Version (当前版本)**:
-The Version the Community Developer has selected on the Docs Site; when none is selected, the Latest Released Version.
-_Avoid_: 当前文档版本, 选中的版本
+**搜索结果 (Search Results)** *(pending confirmation; missing)*:
+一次查询返回的、排好序的文档页面列表，按屏 / 页显示。 [U7, U9, U12]
+_Avoid_: 结果列表, 命中列表
 
-**Latest Released Version (最新发布版本)**:
-The most recently published Version; the default for Current Version.
-_Avoid_: 最新版本
+**版本筛选 (Version Filter)** *(pending confirmation; missing)*:
+搜索结果上的一个控件，开发者用它把搜索范围限制到默认版本以外的版本。默认关闭；关闭时只搜当前版本 [U10, U12]。筛选时能选一个版本还是多个版本，用户没有说，待确认。 [U10, U12, U15]
+_Avoid_: 版本过滤, 切换版本
 
-**Old Version (旧版本)**:
-Any Version other than Current Version. Its pages are either Retired or still online.
-_Avoid_: 老版本, 历史版本
+**第一页 (First Screen)** *(pending confirmation; missing — 含义由用户在 U14 给出；规范名取用户的"第一页"，按"第一屏"理解)*:
+开发者提交查询后显示的第一屏搜索结果，不滚动、不翻页。 [U4, U5, U14]
+_Avoid_: 第一屏（作为第二个名字）, 首页, 第一页结果
 
-**Retired (下线)**:
-Status of an Old Version whose pages are no longer published on the Docs Site. Pages of a Retired Version must not appear in the Top Five (U7), and are excluded once Version Filter is applied (U12). Whether they may appear at all without Version Filter is unverified (Q2).
-_Avoid_: 下架, 废弃版本, deprecated
+**前五条 (Top Five)** *(pending confirmation; missing — 含义由用户在 U12 给出；用户的说法是"排在前面"）*:
+搜索结果里的头五条。"A 排在 B 前面"指：只要 A 类页面足够多，前五条就都是 A 类页面 [U12]。符合条件的当前版本页面不足五条时怎么办，用户没有说，待确认。 [U7, U12]
+_Avoid_: 排在前面, 前几条, top results
 
-**Target Page (目标页面)**:
-The Docs Page, in the Current Version, whose content resolves the problem the Community Developer searched for.
-_Avoid_: 解决页面, 正确版本的页面, 想要的内容
+## 任务成功标准
 
-### experience
-
-**First Page (第一页)**:
-The first screen of Site Search results, visible without scrolling or paging.
-_Avoid_: 第一屏, 首屏
-
-**Top Five (前五条)**:
-The first five entries of the Site Search result list. "排在前面" (U7) means exactly this (U12).
-_Avoid_: 排在前面, 前几条, top 5
-
-**Hit Excerpt (命中段落)**:
-The excerpt of a Docs Page's Body that matched the query, shown in the result list so the Community Developer can judge relevance without opening the page. Higher priority than Version Filter (U15).
-_Avoid_: 命中的那一段正文, 摘要, snippet
-
-**Version Filter (版本筛选)**:
-Restricting Site Search results to selected Versions other than Current Version. `unverified`: whether this is the same control as the Version selector that defines Current Version (U11) or a separate filter on the results page (Q3).
-_Avoid_: 按版本筛选 (as a noun), 版本过滤
-
-**Results Appear Time (结果出现时间)** `unverified name`:
-The time from submitting a Site Search to the results being visible on the First Page. Must not exceed the time to open a normal Docs Page (about two seconds).
-_Avoid_: 搜索延迟, 接口耗时 (when the user-visible time is meant)
-
-**Time To Find The Target Page (找到目标页面时间)** `unverified name`:
-The time from submitting a Site Search to the Community Developer seeing the Target Page on the First Page, excluding clicking into and reading it. At most ten seconds.
-_Avoid_: 搜索耗时
-
-## Questions carried to the brief
-
-- Q1 (Site Search, U6 vs U13/U14): is the latency constraint on the user-visible results or on the backend interface?
-- Q2 (Retired, U7 vs U12): are Retired pages excluded entirely, or only kept out of the Top Five?
-- Q3 (Version Filter / Current Version, U10 U11 U12): same control as the Version selector, or a separate filter?
-- Q4 (Results Appear Time / Time To Find The Target Page, U5 U13 U14): are both time limits required, and are these the right names?
-- Q5 (Elasticsearch Cluster, U1): is Elasticsearch fixed as the Solution, or is the engine open?
+**任务成功标准 (Task Success Criterion)** *(pending confirmation; missing)*:
+开发者提交查询后，十秒内在第一页看到目标页面，不用翻页；点进去之后的阅读时间不计入 [U5, U14]。十秒是对每一次查询还是对多数查询的要求，用户没有说，待确认。 [U5, U14]
+_Avoid_: 成功, SLA, 十秒规则

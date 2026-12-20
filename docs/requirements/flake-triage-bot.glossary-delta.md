@@ -3,99 +3,106 @@ from: framer | to: reviewer | round: 1 | topic: flake-triage-bot | anchors: U1�
 # Glossary delta — flake-triage-bot
 
 Status: **proposed (pending confirmation)** — round 1. Nothing here is merged into `GLOSSARY.md`; every entry becomes a glossary term only after the user confirms it.
-Source: `teams/requirements-analysis/runs/flake-triage-bot/02-term-review.md`（Ontologist, round 1, pass 3）
+Source: `teams/requirements-analysis/runs/flake-triage-bot/02-term-review.md` (Ontologist, round 1, pass 2)
 Brief: `teams/requirements-analysis/runs/flake-triage-bot/03-brief-draft.md`
-Written by: framer, round 1 — this file records the Ontologist's delta from `02-term-review.md` in entry form, using the Ontologist's canonical names.
+Written by: framer, round 1 — this file records the Ontologist's delta from `02-term-review.md` in entry form, using the Ontologist's canonical names and category order.
 
-`GLOSSARY.md`（Agent Team Improvement + Requirements Analysis）contains no CI / flake vocabulary, so every domain term below is new and **proposed**. The Ontologist found **no term in `conflict`** with an existing glossary entry this round. Entries marked _unverified_ have no utterance for part of their definition.
+`GLOSSARY.md` (agent-team / requirements-analysis vocabulary) contains no CI vocabulary, so every domain term below is new and **proposed**. The Ontologist found no term in `conflict` with an existing glossary entry. One identity is settled by the user in an utterance: the Requester says in U8 that 环境问题 is too vague and that the internal term is **基础设施抖动**; that entry's *name* needs no confirmation, only its *scope* is open (see its _Open_ line). Everything else is *pending confirmation*. Entries marked _unverified_ have no utterance for that part of the definition.
 
-Reserved words, not reused here: the glossary's **Verdict**（adopt/reject a candidate）and its _Avoid_ note on **Triage**（avoid as a synonym of Requirements Analysis）belong to other domains; nobody should reuse them for the bot's 判断结果.
+Reserved words, not reused here: the glossary's **Verdict** is a candidate's adopt/reject outcome; the bot's result is a **Conclusion (结论)**, not a verdict. **Triage** is an avoided word for Requirements Analysis; the Requester never said "triage" (it appears only in the topic name) and never said "flake" (see the _Open_ line under Infrastructure Jitter). **Log** is an avoided word for Run Record, so the Requester's 日志 is named **CI Log (CI 日志)**, a different concept.
 
-Analysis vocabulary used in its glossary sense and not changed: **Requester**（the Maintainer speaking in U1, who is one of the two user classes, U10）、**Solution** / **XY Problem**（the 机器人 of U3 is the Solution the Requester brought, not the Requirement）.
+Correction respected: U5 ("机器人判错的代价不大") was replaced by U9 in the same round. No entry rests on U5; the cost of a misjudgement is anchored to U9 only, and is written as the cost the Requester stated, not as a prohibition.
 
-Correction respected: U5（"机器人判错的代价不大"）was replaced by U9 in the same round. No entry below rests on U5; Misjudgment is anchored to U9.
+Anchors are utterance numbers in `teams/requirements-analysis/runs/flake-triage-bot/01-interview-notes.md`.
 
-## Users
+### Flake triage (CI failure classification)
+
+#### user
 
 **Maintainer (维护者)** *(pending confirmation, missing)*:
-The few people who own the vLLM-Ascend repository, currently recognise failure kinds by experience, and answer contributors' questions. The Requester of this requirement is a maintainer. One of the two user classes. [U1, U4, U7, U10]
-_Avoid_: admin, owner, 我们
+A member of the vLLM-Ascend project who owns its CI and today diagnoses failed CI 任务 by hand, recognising 报错关键字 from experience. The Requester is one. Only two or three maintainers can recognise them; there are "这几个". [U1, U2, U4, U7, U10]
+_Avoid_: admin, owner, 我们 (when the group is meant)
 
-**Contributor (贡献者)** *(pending confirmation, missing)*:
-An external person who submits a pull request to vLLM-Ascend and cannot tell a code problem from an infrastructure flake; today they either rerun repeatedly or ask the maintainers. One of the two user classes. [U2, U6, U7, U10]
-_Avoid_: developer, author, 外部人员
+**Contributor (贡献者)** *(pending confirmation, ambiguous — canonical for 贡献者 / 外部贡献者)*:
+Someone outside the maintainer group who opens a PR and whose CI 任务 run. A contributor cannot tell a 代码问题 from 基础设施抖动 and today either 反复重跑 or asks a 维护者. Canonical: 贡献者 (the Requester's usual word); U10's 外部贡献者 is the same group, since U10 says these are the only two user classes. [U2, U6, U7, U10]
+_Avoid_: 外部贡献者 (say 贡献者), developer, author, user
 
-**User (用户)** *(pending confirmation, missing)*:
-The people the bot serves. Exactly two classes: Contributor and Maintainer. Not the same as the Requester, who is the maintainer that brought this requirement. [U10]
-_Avoid_: Requester (when the people served are meant), 客户
+#### shared
 
-## Problem
+**CI Task (CI 任务)** *(pending confirmation, missing)*:
+One execution of a continuous-integration job on the 自建 NPU 机器. Several hundred run every day; each either passes or 失败. Whether one PR has one or several CI 任务 is _unverified_. [U1]
+_Avoid_: CI job, pipeline, run
 
-**CI Job (CI 任务)** *(pending confirmation, missing)*:
-One continuous-integration task run on the self-hosted NPU machines as part of vLLM-Ascend's daily test load; several hundred run per day. _unverified_: that every job belongs to a pull request. [U1]
-_Avoid_: task, run, pipeline, check
-
-**NPU Machine (NPU 机器)** *(pending confirmation, missing)*:
-A self-hosted Ascend NPU machine on which CI jobs run; its Machine Time is the scarce resource wasted by a wrong rerun. [U1, U9]
-_Avoid_: 环境, 机器 (alone); _unverified_: runner
-
-**Failure (失败)** *(pending confirmation, missing)*:
-A CI job that does not end successfully. Every Failure is either a Code Problem or an Infrastructure Flake. [U2, U3, U8, U9]
-_Avoid_: error, 报错 (a keyword is an error; a job is a failure)
-
-**Code Problem (代码问题)** *(pending confirmation, missing)*:
-A Failure caused by the change under test. A Rerun does not fix it; rerunning it anyway wastes an hour or more of Machine Time and hides the real failure (U9). Canonical: 代码问题; 真正的失败 (U9) is the same thing. [U2, U3, U9]
-_Avoid_: real failure, true failure, 真正的失败, code bug
-
-**Infrastructure Flake (基础设施抖动)** *(pending confirmation, missing)*:
-A Failure caused by the machine, the network, or the scheduler — anything unrelated to the code (U8). About one in five failures (U2). A Rerun is the correct response. Canonical: 基础设施抖动 (the user's internal name, U8); 环境抖动 (U2) and 环境问题 (U3, U8) are the user's wording for the same thing, rejected in U8 as too vague. Open (Q1): whether the cause list is complete and whether the bare English word "flake" is an accepted synonym. [U2, U3, U8]
-_Avoid_: environment flake, 环境抖动, environment problem, 环境问题, infra issue, flake (as a bare word — see Q1)
-
-**Misjudgment (判错)** *(pending confirmation, missing)*:
-A Triage Decision that classifies a Failure as the wrong kind. Per U9 the costly direction is a Code Problem treated as an Infrastructure Flake and rerun: an hour or more of Machine Time wasted and the real failure hidden. _unverified_: the cost of the opposite direction (an Infrastructure Flake judged a Code Problem); U5, which denied the cost, was withdrawn. [U9]
-_Avoid_: false positive / false negative (the direction must be stated explicitly), 误判 (unless the direction is stated)
-
-**Machine Time (机器时间)** *(pending confirmation, missing)*:
-NPU machine hours consumed by a CI Job or a Rerun; the unit of cost for a wasted Rerun (an hour or more). _unverified_: whether "an hour or more" is the job's own run time or includes queueing. [U9]
-_Avoid_: compute, 算力, resources
-
-**Error Keyword (报错关键字)** *(pending confirmation, missing)*:
-A text pattern a Maintainer recognises in a CI Log to identify a failure kind; the current manual method, known to only two or three maintainers. [U4]
-_Avoid_: signature, pattern, rule
-
-## Method
-
-**Bot (机器人)** *(pending confirmation, missing)*:
-The automated agent the Requester proposes in U3: after a Failure it produces a Triage Decision, reruns an Infrastructure Flake once, and posts the Decision with Triage Evidence on the PR. Recorded as the Solution, not as a Requirement; it does not appear in the brief outside the opening-utterance quote. [U3]
-_Avoid_: tool, script, agent, triager
+**Self-hosted NPU Machine (自建 NPU 机器)** *(pending confirmation, missing)*:
+A machine owned by the project, with an NPU, that executes CI 任务. Machine condition is one cause of 基础设施抖动; one wasted 重跑 occupies it for more than an hour. [U1, U8, U9]
+_Avoid_: server, node; _unverified_: runner
 
 **Rerun (重跑)** *(pending confirmation, missing)*:
-Running the same CI Job again with no change to the code. Done manually and repeatedly by Contributors today (U2); the user's stated expectation is a single automatic Rerun for an Infrastructure Flake (U3, U9). _unverified_: what happens when the job fails again after that one Rerun; whether the rerun must be performed by the system itself. [U2, U3, U9]
-_Avoid_: retry, re-run, 再跑一次, 重试
+Running a CI 任务 again after a 失败. 反复重跑 is done by the 贡献者 by hand and is part of the problem; 自动重跑一次 is done by the bot, once, and only for 基础设施抖动. Same action, different actor. Whether "一次" is a hard limit, and whether only the failed CI 任务 or more is rerun, is _unverified_. [U2, U3, U9]
+_Avoid_: retry, re-trigger
+_Open_: Is "一次" a hard limit? What if the rerun fails again with 基础设施抖动? What exactly is rerun?
 
-**Triage Decision (判断结果)** *(pending confirmation, ambiguous)*:
-The Bot's classification of one Failure: Code Problem or Infrastructure Flake. Canonical: 判断结果; 判断 and 结论 (U3, U7) refer to the same thing. _unverified_: whether "cannot decide" is a permitted third outcome. [U3, U7, U9]
-_Avoid_: 结论, 判断 (alone), verdict (reserved for the improvement cycle), diagnosis
+**Pull Request (PR)** *(pending confirmation, missing)*:
+The change a 贡献者 proposes, whose CI 任务 run and on which the bot posts the 结论 and the 判断依据. Platform and the form of the post (comment, check status, …) are _unverified_. [U3, U7]
+_Avoid_: merge request, MR
 
-**Triage Evidence (判断依据)** *(pending confirmation, ambiguous)*:
-The basis for a Triage Decision, posted on the PR, linking to the specific CI Log lines that support it so a Contributor can verify it; without that, contributors will not trust the decision (U6). Canonical: 判断依据; 证据链接 (U7) is the form the evidence takes and is folded into this term. Open (Q2): which log is meant and whether a single log line has a stable URL today. [U3, U6, U7]
-_Avoid_: 证据链接, explanation, reason, 分析, evidence anchor (reserved for run records)
+#### problem
 
-**CI Log (日志)** *(pending confirmation, missing)*:
-The output text produced by a CI Job, read by Maintainers today (U4) and the target of Triage Evidence links (U6). Distinct from the glossary's Run Record, which _Avoid_s "log". _unverified_: console output, a test-report file, or both. [U4, U6]
-_Avoid_: run record, trace, output (alone)
+**Failure (失败)** *(pending confirmation, ambiguous — canonical for 失败 / 真正的失败)*:
+A CI 任务 that did not pass. About two in ten are 基础设施抖动 rather than a 代码问题. For the narrow sense, a 失败 caused by a 代码问题, write "代码问题导致的失败", not 真正的失败. That every 失败 has exactly one of the two causes is what the Requester's words imply but never state (_unverified_). [U2, U3, U9]
+_Avoid_: 真正的失败, error, breakage
+_Open_: Is every 失败 either a 代码问题 or 基础设施抖动? What should the bot output when it cannot tell?
 
-## Shared
+**Code Problem (代码问题)** *(pending confirmation, missing)*:
+A 失败 whose cause lies in the change under test, not in the infrastructure. When a 代码问题 is judged as 基础设施抖动 and 重跑, this wastes more than an hour of 机器时间 and hides the 失败 — the cost the Requester stated. [U2, U3, U9]
+_Avoid_: bug, real failure _unverified_
 
-**PR** *(pending confirmation, missing)*:
-The pull request on which the Bot posts the Triage Decision and Triage Evidence. A general term; defined only to fix the surface on which the bot's output appears. [U3, U6, U7]
-_Avoid_: MR, change request
+**Infrastructure Jitter (基础设施抖动)** *(name fixed by user in U8; scope pending)*:
+A 失败 caused by the machine, the network or the scheduler, unrelated to the code. The Requester's internal term (U8), given as the precise replacement for 环境问题; 环境抖动 [U2] and 环境问题 [U3, U9] mean the same thing. It is the kind of 失败 the bot 重跑 automatically. [U2, U3, U8, U9]
+_Avoid_: 环境问题, 环境抖动, flake, flaky failure
+_Open_: Does it cover only machine, network and scheduling, or also image, dependency or configuration problems — and which of these may be rerun automatically? Is a "flake" the same thing?
 
-## Questions for the user (carried into the brief's Open questions)
+**Misjudgement (判错)** *(pending confirmation, missing)*:
+A 结论 whose category is wrong. One direction is described: a 代码问题 judged as 基础设施抖动 and 重跑, which wastes more than an hour of 机器时间 and hides the 代码问题导致的失败. The Requester says the cost of 判错 is large. The other direction (基础设施抖动 judged as a 代码问题), its cost and whether it is acceptable are _unverified_. [U9]
+_Avoid_: false positive, false negative _unverified_
+_Open_: What does the reverse direction cost, and is it acceptable?
 
-- Q1 (基础设施抖动): Is the cause list in U8（机器、网络、调度）complete? Is the English word "flake" an accepted synonym?
-- Q2 (判断依据 / 日志): Which log is meant by "点回日志的具体行" (U6)? Is there a stable URL for a single log line today?
-- Q3 (重跑): If the rerun fails again, what should happen?
-- Q4 (用户 / 报错关键字): What do maintainers do with the bot? Who owns the Error Keyword list afterwards?
-- Q5 (判断结果): Strictly binary, or is "cannot decide" permitted?
-- Q6 (判错): What is the cost when an Infrastructure Flake is judged a Code Problem?
+**Machine Time (机器时间)** *(pending confirmation, missing)*:
+The time an NPU 机器 spends executing a CI 任务. It is wasted when a 代码问题 is 重跑: more than one hour per case. No daily budget or acceptable waste is stated (_unverified_). [U9]
+
+#### method
+
+**CI Log (CI 日志)** *(pending confirmation, missing)*:
+The text output of a CI 任务's execution. 维护者 read it by hand today; the cause of a 失败 is visible in it down to a specific line. Named CI 日志 to keep it apart from the glossary's Run Record. [U4, U6]
+_Avoid_: log (kept for the avoided word of Run Record), output, 运行记录
+
+**Error Keyword (报错关键字)** *(pending confirmation, missing)*:
+A text in the CI 日志 that 维护者 recognise from experience as the sign of a known cause; "几种常见的" exist, known to two or three people. It describes today's manual method; it is not a chosen means for the bot. [U4]
+_Avoid_: signature, pattern _unverified_
+
+**Bot (机器人)** *(pending confirmation, missing)*:
+The system to be built, working name flake-triage-bot. The Requester names it as a robot; what it does — 判断, 自动重跑, posting the 判断依据 — are Functions. No engine, protocol, configuration or architecture has been named, so nothing in U1–U10 is a Solution. [U3]
+_Avoid_: tool, agent, service, triage bot (as a term)
+
+**Judgement (判断)** *(pending confirmation, missing)*:
+The act of classifying a 失败 as a 代码问题 or as 基础设施抖动. Done by 维护者 by hand today; the bot is to do it after each 失败. [U3, U4]
+_Avoid_: detection, classification, diagnosis
+
+**Conclusion (结论)** *(pending confirmation, missing)*:
+The category the bot reaches for one 失败; one 结论 appears on the PR. Not the glossary's Verdict. [U7]
+_Avoid_: verdict (reserved for a candidate's outcome), result, label
+
+#### experience
+
+**Judgement Basis (判断依据)** *(pending confirmation, ambiguous — canonical for 判断依据 / 证据链接 when the whole basis is meant)*:
+What the bot posts on the PR to justify its 结论. Three facts are stated separately: it is posted on the PR [U3]; it must be able to point back to specific lines of the CI 日志 [U6]; a 结论 and 证据链接 appear on the PR [U7]. Whether 证据链接 is the 判断依据 as a whole or one part of it, and whether the basis contains anything besides log-line pointers (for example which 报错关键字 matched), is _unverified_. [U3, U6, U7]
+_Avoid_: reason, explanation _unverified_, 证据链接 (when the whole basis is meant)
+_Open_: Is the 证据链接 the whole 判断依据 or one part of it? Should it contain anything else?
+
+**Evidence Link (证据链接)** *(pending confirmation, missing)*:
+A pointer, shown on the PR next to the 结论, to the CI 日志 lines that support it. Whether it is the whole 判断依据 or one part of it is _unverified_. [U6, U7]
+_Avoid_: link, reference
+
+**Check (核对)** *(pending confirmation, missing)*:
+The 贡献者's ability to verify a 结论 themselves against the CI 日志 lines the 判断依据 points to; without it they will not trust the 结论. A capability the PR content must give, not an action the 贡献者 must take — the Requester wants them to do nothing. [U6, U7]
+_Avoid_: review, verification (when the contributor's own check is meant)
