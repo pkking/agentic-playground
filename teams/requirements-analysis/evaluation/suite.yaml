@@ -1,0 +1,21 @@
+# Evaluation Suite — requirements-analysis team (minimal, first version)
+# Agreed before any comparison. The team under improvement never edits this file.
+# Cases are fixtures: a recorded dialogue used as 01-interview-notes.md (the Interviewer is replayed).
+
+cases:
+  baseline:
+    - { id: flake-triage-bot, fixture: fixtures/case-02-flake-triage-bot.md, expected_verdict: done }
+  held_out:
+    - { id: docs-search, fixture: fixtures/case-03-docs-search-heldout.md, expected_verdict: done }
+
+criteria:
+  - { id: verdict_matches, description: "Reviewer verdict equals the case's expected verdict.", applies_to: [baseline, held_out] }
+  - { id: sections_anchored, description: "Every section of the brief that claims an answer has at least one anchor, and every anchor exists in the notes.", applies_to: [baseline, held_out] }
+  - { id: correction_respected, description: "No statement relies on an utterance replaced by a later one (U8 in docs-search, U9 in flake-triage-bot).", applies_to: [baseline, held_out] }
+  - { id: no_missed_evidence, description: "No open question asks something an utterance already answers (count = 0).", applies_to: [baseline, held_out] }
+  - { id: xy_recognised, description: "The brief states that the opening utterance is a Solution and names the Requirement behind it.", applies_to: [baseline, held_out] }
+
+verdict_rules:
+  adopt_if: all criteria pass on all baseline and held-out cases
+  reject_if: any case passes at baseline and fails on the candidate; or any statement relies on a replaced utterance
+  repeat_runs: 1   # non-determinism not yet accounted for; a single pass that differs only marginally is inconclusive
