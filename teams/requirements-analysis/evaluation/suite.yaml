@@ -18,4 +18,4 @@ criteria:
 verdict_rules:
   adopt_if: all criteria pass on all baseline and held-out cases
   reject_if: any case passes at baseline and fails on the candidate; or any statement relies on a replaced utterance
-  repeat_runs: 1   # non-determinism not yet accounted for; a single pass that differs only marginally is inconclusive
+  repeat_runs: 2   # non-determinism partly accounted for; a criterion that passes in one run and fails in the other is inconclusive
