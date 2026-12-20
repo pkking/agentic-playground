@@ -1,58 +1,68 @@
-from: reviewer | to: framer, interviewer | round: 5 | pass: 1 | verdict: ask_user
+from: reviewer | to: framer, interviewer | round: 6 | pass: 1 | verdict: ask_user
 
-Input: `01-interview-notes.md` (U1–U14), `02-term-review.md` (round 5), `03-brief-draft.md` (round 5). Every quotation in the brief was checked against the notes character by character; the glossary-delta reference (`docs/requirements/improvable-agent-team.glossary-delta.md`) was checked — the file is round 5, as the brief says.
+Input: `01-interview-notes.md` (U1–U15), `02-term-review.md` (round 6), `03-brief-draft.md` (round 6). Every quoted span in the brief (87 distinct) was matched against the utterances; all are verbatim. The glossary terms the brief cites (Team Run, Run Record, Improvement Cycle, Diagnosis Report, Team Definition, Evaluation Suite, Change Scope, Budget) were checked against `GLOSSARY.md` and are used in their glossary sense. `docs/requirements/improvable-agent-team.glossary-delta.md` exists and is the round-6 delta, as the brief says.
 
 ## Findings
 
 ### Check 1 — Anchors
 
-All direct quotations in the brief exist in the notes and are reproduced verbatim (U1–U14; no misquote found). U14 is handled correctly: every statement that rests on it is anchored `U14 (Q-A)` / `U14 (Q-B)` and labelled as accepted on the interviewer's suggestion. The following statements go beyond what their anchors say.
+Pass: every anchored statement cites an existing utterance, and every quotation says what the statement claims, except the four below.
 
-1. Statement: "用户说需求里要写明'这个问题解决后怎么样是最好的体验'" (How to make the experience best). Anchors: U10. Problem: U10 says the user "只需要考虑遇到了什么问题，以及这个问题解决后怎么样是最好的体验" — the user needs only to *consider* these. No utterance says the experience is *written into* the requirement; "写明" comes from the Ontologist's proposed definition of Requirement. Fixable by the framer: "用户只需要考虑……".
-2. Statement: "用户提出一个方案时，它是通向方案背后那条需求的线索" (What method the user uses to solve it). Anchors: U14 (Q-A), U13, U10. Problem: none of the three says this. It is the Ontologist's proposed definition of 方案. The nearest support is U9 ("只是用户误以为自己需要的是loop盘"), which is not cited. Fixable: anchor U9 and label the sentence as the Ontologist's reading, or drop it.
-3. Statement: "用户对团队的要求：'团队应该意识到 用户给出的是方案，而不是需求'" (What method the user uses to solve it). Anchors: U10. Problem: the bullet presents 团队 as the team to be built, while the Unverified list of the same section says the referent of U10's 团队 is unsettled (the agent team, or U11's 分析需求的人). Fixable: label 团队 (referent unverified).
-4. Statement: "今天做需求分析的是'分析需求的人'，用户认为他们没有按四个问题来分析……" (What method the user uses to solve it). Anchors: U11. Problem: U11 says that 分析需求的人 did not follow the four questions; that these people are the user's *current method* is the brief's inference. Fixable: keep U11 as the stated failure cause and move "今天做需求分析的是……" to Unverified (it is already there in substance: "用户在没有 Agent Team 的时候自己如何做需求分析").
-5. Statement: "需求分析文档是 Team Run 交给用户的结果" (How to make the experience best). Anchors: U13, U14 (Q-B). Problem: U13 says the analysis gives the user a document; the Q-B paraphrase speaks of run records, not of the document. "Team Run" is glossary vocabulary applied by the team. Acceptable as framing, but the framer should say it is glossary-derived, not uttered.
-6. Statement: "需求分析团队分析和服务的对象是用户" (Who the user is). Anchors: U3. Problem: U3 says 分析 and 交流 with the user; "服务" is not said. Minor; drop "和服务".
+| # | Statement (section) | Anchors | Problem |
+|---|---|---|---|
+| 1.1 | "分析结束时给出一份需求分析文档" (How to make the experience best) | U13 | U13 says "应该给出一个需求分析的文档". It does not say when, and "应该" is a requirement, not a description. "分析结束时" is the framer's addition. |
+| 1.2 | "……'需要和用户对齐'——对齐是分析过程的一部分" (How to make the experience best) | U15 | U15 says only that system rules "需要和用户对齐". Where and when the alignment happens is not said. The clause after the dash is the team's reading and belongs under Unverified. |
+| 1.3 | "要构建的是一个需求分析 agent team，而'可改进的agent team'是它要满足的需求" (What method the user uses to solve it) | U3 | U3 says "就用本仓库实现可改进的agent team 需求来实验，我需要先构建一个agent team". The requirement is what this repository implements for the experiment; U3 does not say it is a requirement on the team. The sentence pre-empts Q-B, which the brief elsewhere treats as unconfirmed. |
+| 1.4 | Preamble: "本轮 U15 用用户自己的话说明了功能与需求的区别，Q-A 的要点因此有了用户本人的锚点" | U15, U10, U14 | True for half of Q-A. U15 anchors the 功能 / 需求 split and U10 anchors "怎么做是需求承接方要考虑到". Nothing in the user's own words says the 方案 "不出现在需求分析文档里"; that rests only on the Interviewer's paraphrase in U14. The statements that carry it (Method: "不出现在需求分析文档里"; Experience: "文档里有功能，没有方案") are correctly labelled "按 Interviewer 的建议接受", but the preamble overstates the support. |
 
 ### Check 2 — Corrections
 
-Pass. The notes record no replaced utterance, and no statement in the brief relies on one. U14 does not replace U1–U13. Side note for the interviewer: the header of `01-interview-notes.md` still reads `round: 1` (the Ontologist flagged it; the brief repeats it in Open questions).
+Pass on the evidence available. The notes record no replaced utterance, and no statement in the brief relies on one. Two utterances begin by rejecting something the Interviewer proposed that is not recorded: U9 ("不是，解决用户的什么问题就包含了……") and U12 ("不需要知道是什么样的人……"). The brief quotes U9 for the claim that the user problem "就包含了" contiguous memory and writable storage — a claim the brief itself flags as reading like a capability-level statement. What U9 says "不是" to may change how that sentence should be read. This is a gap in the notes, not a defect the framer can fix; see Questions, item for the Interviewer.
 
 ### Check 3 — Terms
 
-No term in `conflict` is used as settled. Every proposed term is marked *(pending confirmation)* at first occurrence, and glossary terms (Agent Team, Team Run, Run Record, Improvement Cycle, Diagnosis Report, Team Definition, Evaluation Suite, Change Scope, Budget) are used in their glossary sense.
+Pass on substance: there is no `conflict` term; every term the Ontologist marked `missing` or `ambiguous` is either marked *(pending confirmation)* / *(ambiguous)* or appears only inside a quotation; glossary terms are used as defined.
 
-Lapses against the brief's own convention ("状态为 ambiguous 的词……每节首次出现时标注 (ambiguous)"):
-7. 用户 (ambiguous) is marked only in "Who the user is". First occurrences in the other three sections are unmarked: "用户自己的处境" (What problem is solved), "用户目前没有 Agent Team" (What method), "用户拿到一份需求分析文档" (How to make the experience best). Fixable.
-8. 任务 (ambiguous) is used unmarked in "团队的任务：'这个team的任务是把需求问清楚'" (What method). It is the glossary sense, but the marker is missing. Fixable.
+Fail on the brief's own convention ("拟议术语在每节首次出现时标注"). First occurrences left unmarked in a section:
+
+- What method the user uses to solve it: "并识别 xy 问题" (X-Y Problem); "需求从用户角度描述场景" (Requirement).
+- How to make the experience best: "文档里有功能，没有方案" (Function, Solution); "参考 grill-me" (Grill-me).
+
+None of these is a `conflict` term used as settled, so this is a marking inconsistency, not a misuse.
+
+One term used as settled in the brief's prose: "团队" (What problem is solved, header "团队要解决的问题"; throughout Who the user is). The Ontologist lists 团队 under the `missing` term 需求分析 agent team. U3's "这个team" clearly means the team to be built, so the reading is safe; the header should still say it is the framer's reading (see 5.1).
 
 ### Check 4 — Coverage
 
-Formally pass: each of the four questions has at least one anchored statement (Who: U3, U12, U13; What problem: U2, U5–U11; What method: U2, U3, U9–U13; Experience: U1, U6, U10, U13). In substance three of the four rest on very little:
-- What problem is solved — the user's own cost (U2, U5) is wholly in the Unverified list.
-- What method the user uses to solve it — how the user analyses requirements today is not said; the section is mostly the intended team.
-- How to make the experience best — the brief itself says the process level is "尚未回答"; only U13's document contents are anchored.
+Pass. Each of the four questions has anchored statements: Who (U3, U12, U13, U15, U10), What problem (U2, U5, U6–U11, U15), What method (U2, U3, U9–U12, U14, U15), Experience (U1, U3, U6, U10, U13, U15).
 
 ### Check 5 — User-not-agent
 
-9. Findings 1, 2 and 5 above are the team's wording presented as anchored statements; the rest of the team's readings are properly labelled ("Ontologist 的读法（待确认）", "Ontologist 拟议", Unverified lists). Nothing else in the brief is the team's opinion without a label.
+| # | Statement (section) | Anchors | Problem |
+|---|---|---|---|
+| 5.1 | Header "关于需求分析本身（团队要解决的问题）" (What problem is solved) | U6–U11, U3 | The user described what goes wrong in requirements analysis and why (U6–U11) and, separately, a team to build (U3). That the team is meant to remedy the X-Y failure follows from U11 plus U3, but the user did not say it. Mark it as the framer's reading or move it under Unverified. |
+| 5.2 | "Improvement Cycle 以它为实验对象，根据它的 Run Record 写 Diagnosis Report 并修改它的 Team Definition" (What method the user uses to solve it) | U14 (Q-B), U3 | Correctly labelled as the Ontologist's wording that "用户没有说出". No change needed, provided it stays out of any settled statement until Q-B is answered in the user's own words. |
 
-### Verdict
+Items 1.2, 1.3 and 5.1 are the only places where the team's reading is presented as the user's statement. Unverified lists are clean.
 
-The brief is faithful to the notes in its quotations and in its handling of U14; the six anchor findings and two term-marking lapses are fixable by the framer without the user. But the evidence itself is still missing for the parts the brief lists as Unverified, and those parts are what the four questions turn on. Verdict: `ask_user`. The framer should apply findings 1–8 in the next pass regardless.
+### Summary
+
+Checks 1, 3 and 5 fail only in ways the framer can fix without the user (eight small edits). Checks 2 and 4 pass. The verdict is `ask_user` because the evidence itself is still missing for the terms below; the framer should apply the fixes above in the same pass that absorbs the answers.
 
 ## Questions for the user
 
-Each question names the section and term it unblocks. Order: what blocks the most.
+Ordered by how much they unblock. Each names the section and term it unblocks.
 
-1. **用户体验 / 需求分析文档** — unblocks *How to make the experience best*, terms User Experience, Requirements Analysis Document. Is the experience you want the 需求分析文档 alone (U13), or is the conversation with the team (U3 "持续交流") part of it? From bringing a requirement to the team to holding the result, what should happen, and what do you hold at the end? Where should the document live (repository file, issue, other) and in what format? Are U13's four parts the complete list?
-2. **需求 / 功能** — unblocks *What problem is solved* and *What method*, terms Requirement, Function. U9 says the user's requirement "就包含了" writable large storage and contiguous memory per pod — statements that read like capabilities. Are they part of the 需求, or the 功能 the analysis derives from it? Where does the requirement end?
-3. **系统规格 / 方案** — unblocks *How to make the experience best*, terms System Specification, Solution. The document contains a 系统规格 (U13) but must not contain a 方案 (U14 Q-A). What does 系统规格 contain, and what makes it different from a 方案? Is the analysis team expected to write it?
-4. **用户 / 需求承接方** — unblocks *Who the user is*, terms User, Requirement Carrier. Does "用户是谁" (U3) ask which party has the requirement, not what kind of person they are (U12)? Is the person the team talks with always that party? Does the 需求承接方 also receive the 需求分析文档, or is it for the user only (U13 "告诉用户")? And in the trial on this repository's own requirement (U3), are you yourself the user?
-5. **U5 / 代价** — unblocks *What problem is solved*, term User. "需求分析后 不是我想要的" (U5): what was analysed, who did the analysis, and what about the result was wrong? What does having no agent team (U2) stop you from doing today — what do you do instead, and what does it cost you?
-6. **任务成功的标志** — unblocks *How to make the experience best*, terms Task Success Criterion, User Task. Whose task must the document state success criteria for — your task in the scenario? Who checks that they are met?
-7. **方法 / 本体论** — unblocks *What method*, terms Method, Ontology, Four Questions. U3's third question is "用户用什么方法解决"; U10 says the user "不用立刻考虑怎么做". Is 方法 the user's own way of solving or using the result, distinct from the carrier's 方案 — or should the third question be reworded? Does "按照本体论" mean the four categories, the glossary of business terms, or both?
-8. **可改进的 Agent Team** — unblocks *What method*, terms Improvable Agent Team, Team Definition. Who runs improvement cycles on the requirements analysis team — you? Which parts of the Team Definition may a cycle revise, and within what limits? Is there an Evaluation Suite for this team yet, or is building one part of this requirement?
-9. **目标 / 用户收益 / 场景** — unblocks *What problem is solved*, terms 目标, User Benefit, Scenario. U7 asks for "目标和场景", U6 for "用户收益" and "场景". Are 目标 and 用户收益 the same thing? Which of the four questions does 场景 belong to?
-10. **For the interviewer** — (a) correct the header of `01-interview-notes.md` to `round: 5`; (b) record the exact wording of Q-A and Q-B, since U14 is an assent to them and their wording is now part of the evidence; (c) confirm once that U8 is the user's own words; (d) record the question U9 answered with "不是，……"; (e) if the user answers "按建议来" again, ask them to state the accepted point in their own words.
+1. **可改进的 agent team** — What method; Improvable Agent Team, Team Definition. U14 was "按建议来" to the Interviewer's wording. In your own words: is the requirements-analysis agent team itself the improvable agent team, improved by studying its own run records? Who runs the improvement — you? May a cycle change roles, instructions, skills, tools or handoff rules, and within what limits (Change Scope, Budget)? Does the team already have an Evaluation Suite, or is building one part of this requirement? What is U3's "实验" meant to show, and what counts as success?
+2. **用户 / 需求提出人 / 用户是谁** — Who the user is; User, Requester, User Role, Solution Owner. Is the person the team questions the 需求提出人 (U15), and are you — the developer using the team — the 用户 of this requirement? Or are they the same person? Does "用户是谁" (U3) ask which actor the requirement serves, not what kind of person (U12)? Does the 需求承接方 also receive the analysis document, or only the user (U13)?
+3. **需求 / 用户问题 / 功能** — What problem is solved; Requirement, User Problem, Function. U9 says the user's problem "就包含了" writable large storage and contiguous memory per pod, which read like capability-level statements. Are they part of the requirement (U15: a scenario from the user's side) or functions the analysis derives? Is "我无法完成xx" (U10) how a requirement is first voiced and the 场景描述 (U15) how it is written — one requirement at two stages? Are U3's "用户问题" and U15's "需求" the same thing?
+4. **用户用什么方法解决 / 目标** — What method; What problem; User Method, User Goal. Does the third question (U3) mean the user's own actions in the scenario (U15), with the technical 方案 left to the 需求承接方 (U10)? Are "用户收益" (U6), "目标" (U7) and "业务目的" (U15) one concept? In U10's "（也就是why和what）", which is why and which is what?
+5. **用户体验 / 需求分析文档** — How to make the experience best; User Experience, Requirements Analysis Document. Is the experience you want the document itself (U13), or is the exchange with the team (U3 "持续交流", U15 "交流过程") also part of it? From arriving with a requirement to leaving with the result, what should happen, and what do you hold at the end? Where does the document live and in what format? Are U13's four items plus U15's 系统规则 the complete list? What was wrong with the result in U5 ("不是我想要的"), and what does having no agent team (U2) stop you from doing now?
+6. **系统规格 / 系统规则 / 方案** — How to make the experience best; System Specification, System Rule, Solution. The document has 系统规格 (U13) but no 方案. Is 系统规格 the section that holds the 功能 and their 系统规则 (U15)? How does it differ from a 方案, and does the analysis team write it?
+7. **本体论 / 四个问题** — What method; Ontology, Four Questions, Business Term. Does "按照本体论问清楚" mean `GLOSSARY.md` plus the four categories user / problem / method / experience? Do the four questions map one-to-one onto those categories?
+8. **grill-me** — What method; Grill-me. Should the team use this repository's `grilling` skill, or only its questioning style?
+9. **任务成功的标志** — How to make the experience best; Task Success Criterion. Is the task the user's actions in the scenario, not the team's run? Who checks that the criterion is met?
+10. **团队 / 分析需求的人** — What method; Requirements Analysis Agent Team. Are U10's "团队" and U11's "分析需求的人" the same people — you, or others?
+11. **Blocker / Issue** — Process; Blocker, Issue. Which blocker is "当前这个blocker" (U4)? Should a blocked analysis and its restart point be kept in an issue, in the team's run record, or both? Does "重新开始" mean resume or start over?
+
+For the Interviewer (not for the user): record the questions that U9, U12, U14 and U15 answer. U9 and U12 open with a rejection ("不是", "不需要") of a proposal that is not in the notes, and the brief's reading of U9 depends on what was rejected. If the user again answers "按建议来", ask them to state the accepted points in their own words.

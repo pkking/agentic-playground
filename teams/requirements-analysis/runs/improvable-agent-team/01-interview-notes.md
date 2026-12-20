@@ -1,4 +1,4 @@
-from: interviewer | to: ontologist, framer, reviewer | round: 5 | topic: improvable-agent-team
+from: interviewer | to: ontologist, framer, reviewer | round: 6 | topic: improvable-agent-team
 
 ## Utterances
 
@@ -32,6 +32,8 @@ U13: 应该给出一个需求分析的文档，告诉用户可以通过什么样
 U14: 按建议来
 
   (Answer to two Interviewer questions, repeated here so the anchors can be checked. Q-A: whether 功能 is a capability-level description written by the analysis team, while 方案 — the specific technical means such as loop 盘 or 静态大页 — is decided by the 需求承接方 and does not appear in the requirements analysis document. Q-B: whether the requirements analysis team is itself the improvable agent team on which #3's improvement loop experiments, so that its run records are what the loop diagnoses and revises.)
+
+U15: 需求是用户角度出发的场景描述，，比如用户的一系列动作，完成什么结果，可以参考业界的user story，而功能是系统角度的描述，系统以黑盒角度，提供了什么功能，配合用户的输入，并给出了输出，这个输出让用户能够完成他的业务目的，而系统规则则是这个功能的非功能性描述，比如性能，并发，安全等，也是用户角度的描述，这通常不是用户主动讲的，但需要和用户对齐，需求的交流过程可以参考grill-me，尽可能引导需求提出人回答
 
 ## Corrections
 - U9 answers the Interviewer's question about the four questions; no utterance is replaced.
