@@ -43,6 +43,14 @@ U17: 按建议来
 
   (Assent to two Interviewer proposals: merge the nine settled terms into GLOSSARY.md; run a first improvement cycle on the team using this run's records as input.)
 
+U18: 按建议来
+
+  (Assent to two Interviewer proposals: start improvement cycle r002 with Change Scope = r001 plus budget.default.inner_rounds 2 → 3, Budget = one candidate iteration, two repeat runs per case; add the missing utterances to held-out fixture 03 so that `done` is reachable.)
+
+U19: 按建议来
+
+  (Assent to two Interviewer proposals: start cycle r003 with Change Scope = r002 plus statement-level Requirement / Function / Solution classification in the Ontologist and Framer, a Framer rule that cost or preference statements are never rewritten as prohibitions or targets, and inner rounds back to 2; Budget = one iteration, two repeat runs per case; and correct fixture 03's U12 so it no longer contradicts U10, expected verdict `done`.)
+
 ## Corrections
 - U9 answers the Interviewer's question about the four questions; no utterance is replaced.
 
