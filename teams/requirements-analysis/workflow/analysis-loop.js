@@ -11,7 +11,7 @@ const teamDir = "teams/requirements-analysis";
 const { topic, round, ontologistInstructions = `${teamDir}/roles/ontologist.md` } = args;
 const stateDir = `${teamDir}/runs/${topic}`;
 const glossary = "GLOSSARY.md";
-const maxInnerRounds = 2;
+const maxInnerRounds = 2; // matches manifest budget.default.inner_rounds
 
 const tools = ["!*", "read", "write", "bash"];
 const follow = (file) => `Read ${file} first and follow it exactly.`;

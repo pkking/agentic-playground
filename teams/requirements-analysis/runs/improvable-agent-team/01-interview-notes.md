@@ -51,6 +51,10 @@ U19: 按建议来
 
   (Assent to two Interviewer proposals: start cycle r003 with Change Scope = r002 plus statement-level Requirement / Function / Solution classification in the Ontologist and Framer, a Framer rule that cost or preference statements are never rewritten as prohibitions or targets, and inner rounds back to 2; Budget = one iteration, two repeat runs per case; and correct fixture 03's U12 so it no longer contradicts U10, expected verdict `done`.)
 
+U20: 按建议来
+
+  (Assent to the Interviewer's proposal: settle candidate r003 by running two more repeat runs per case with no change to the team; Budget only.)
+
 ## Corrections
 - U9 answers the Interviewer's question about the four questions; no utterance is replaced.
 

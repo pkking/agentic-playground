@@ -56,6 +56,8 @@ ontology:
     - A term with no definition yet is proposed by the Ontologist and confirmed by the user before it enters the brief.
 
 handoff_rules:
+  - Interviewer questions are recorded as `Q<n>` alongside utterances `U<n>`; backstage roles anchor to utterances only.
+  - An utterance that opens with a Solution (a technical means) is labelled Solution in the brief; the Requirement behind it is stated and anchored.
   - Every handoff is a file in the run's state directory with a header (from, to, round, anchors) and is passed by path, never paraphrased.
   - Interview notes quote the user verbatim; each utterance has a stable anchor `U<n>`. Corrections by the user are new utterances that cite the anchor they replace (`U7 replaces U4`).
   - A role may not invent user statements. Anything not anchored to an utterance is marked `unverified`.
@@ -63,6 +65,7 @@ handoff_rules:
 
 done_when:
   - All four questions have an answer whose statements are each anchored to user utterances.
+  - The document keeps Requirement, Function and System Specification apart and contains no Solution.
   - Every business term in the brief is in the glossary or listed as pending user confirmation.
   - The Reviewer records verdict `done`.
 
@@ -72,8 +75,9 @@ outputs:
   open_questions: docs/requirements/<topic>.md#open-questions
 
 budget:
+  interviewer_style: grilling   # numbered questions with recommended answers, asked in rounds
   default:
-    inner_rounds: 2      # Framer→Reviewer passes per workflow invocation
+    inner_rounds: 2      # Framer→Reviewer passes per workflow invocation (r002 tried 3; r003 keeps 2, see evaluation/reports/r003-verification.md)
     max_user_rounds: 5   # invocations of the workflow per topic
   stop_when: [reviewer_done, max_user_rounds, user_declares_stop]
 
